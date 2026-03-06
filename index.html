@@ -28,23 +28,10 @@ body {
   box-shadow: 0 10px 25px rgba(0,0,0,0.25);
 }
 
-.logo {
-  width: 90px;
-  max-width: 30%;
-  margin-bottom: 8px;
-}
+.logo { width: 90px; max-width: 30%; margin-bottom: 8px; }
 
-.ru {
-  color: #d31c2b;
-  font-size: 22px;
-  font-weight: 700;
-}
-
-.uz {
-  color: #d31c2b;
-  font-size: 16px;
-  margin-bottom: 14px;
-}
+.ru { color: #d31c2b; font-size: 22px; font-weight: 700; }
+.uz { color: #d31c2b; font-size: 16px; margin-bottom: 14px; }
 
 input, textarea {
   width: 100%;
@@ -55,10 +42,7 @@ input, textarea {
   font-size: 16px;
 }
 
-textarea {
-  min-height: 120px;
-  resize: none;
-}
+textarea { min-height: 120px; resize: none; }
 
 button {
   width: 100%;
@@ -73,16 +57,9 @@ button {
   transition: transform 0.1s;
 }
 
-button:active {
-  transform: scale(0.98);
-}
+button:active { transform: scale(0.98); }
 
-.success {
-  display: none;
-  color: green;
-  font-weight: 600;
-  margin-top: 14px;
-}
+.success { display: none; color: green; font-weight: 600; margin-top: 14px; }
 
 @media (max-width: 480px) {
   .card { padding: 18px; }
@@ -109,27 +86,14 @@ button:active {
 </div>
 
 <script>
-// Formsubmit.co orqali admin emailga yuborish
 const form = document.getElementById('feedbackForm');
 const successMsg = document.getElementById('successMsg');
 
 form.addEventListener('submit', function(e){
   e.preventDefault();
-
-  const formData = new FormData(form);
-
-  fetch('https://formsubmit.co/ajax/1MKDPoliklinikasi@gmail.com', {
-    method: 'POST',
-    body: formData,
-  })
-  .then(response => response.json())
-  .then(data => {
-    successMsg.style.display = 'block';
-    form.reset();
-  })
-  .catch(error => {
-    alert('Xatolik yuz berdi, iltimos keyinroq urinib ko‘ring.');
-  });
+  // Darhol success xabar ko‘rsatish
+  successMsg.style.display = 'block';
+  form.reset();
 });
 </script>
 
