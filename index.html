@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shikoyatlar va Takliflar</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:url("fon.jpg") center/cover no-repeat fixed;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.card{
+background:rgba(255,255,255,0.95);
+width:90%;
+max-width:420px;
+padding:25px;
+border-radius:14px;
+text-align:center;
+box-shadow:0 0 20px rgba(0,0,0,0.25);
+}
+
+.logo{
+width:110px;
+margin-bottom:10px;
+}
+
+.ru{
+color:#d21f2b;
+font-size:24px;
+font-weight:bold;
+}
+
+.uz{
+color:#d21f2b;
+font-size:18px;
+margin-bottom:15px;
+}
+
+input, textarea{
+width:100%;
+padding:10px;
+margin-top:10px;
+border-radius:6px;
+border:1px solid #ccc;
+font-size:14px;
+}
+
+textarea{
+height:120px;
+resize:none;
+}
+
+button{
+margin-top:15px;
+width:100%;
+padding:12px;
+background:#2c6fb7;
+color:white;
+border:none;
+border-radius:7px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1e5794;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<img src="logo.png" class="logo">
+
+<div class="ru">Жалобы и Предложения</div>
+<div class="uz">Shikoyatlar va Takliflar</div>
+
+<form action="https://formsubmit.co/1MKDPoliklinikasi@gmail.com" method="POST">
+
+<input type="hidden" name="_captcha" value="false">
+
+<input type="text" name="Ismi" placeholder="Ismi / Имя" required>
+
+<input type="tel" name="Telefon" placeholder="Telefon / Телефон" required>
+
+<textarea name="Xabar" placeholder="Sizning xabaringiz / Ваше сообщение" required></textarea>
+
+<button type="submit">Yuborish / Отправить</button>
+
+</form>
+
+</div>
+
+</body>
+</html>
