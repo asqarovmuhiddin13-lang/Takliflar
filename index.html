@@ -2,118 +2,136 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shikoyatlar va Takliflar</title>
-
 <style>
-*{box-sizing:border-box}
-body{
-margin:0;
-font-family:Arial, sans-serif;
-min-height:100vh;
-display:flex;
-align-items:center;
-justify-content:center;
-
-/* tibbiy ko‘k fon */
-background:
-linear-gradient(rgba(30,120,180,0.65),rgba(30,120,180,0.65)),
-url("fon.jpg") center/cover no-repeat fixed;
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(rgba(30,120,180,0.65), rgba(30,120,180,0.65)),
+    url("fon.jpg") center/cover no-repeat;
 }
 
-.card{
-width:92%;
-max-width:420px;
-background:rgba(255,255,255,0.95);
-border-radius:14px;
-padding:22px;
-text-align:center;
-box-shadow:0 10px 25px rgba(0,0,0,0.25);
+.card {
+  width: 92%;
+  max-width: 420px;
+  background: rgba(255,255,255,0.95);
+  border-radius: 14px;
+  padding: 22px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
 }
 
-.logo{
-width:90px;
-max-width:30%;
-margin-bottom:8px;
+.logo {
+  width: 90px;
+  max-width: 30%;
+  margin-bottom: 8px;
 }
 
-.ru{
-color:#d31c2b;
-font-size:22px;
-font-weight:700;
+.ru {
+  color: #d31c2b;
+  font-size: 22px;
+  font-weight: 700;
 }
 
-.uz{
-color:#d31c2b;
-font-size:16px;
-margin-bottom:14px;
+.uz {
+  color: #d31c2b;
+  font-size: 16px;
+  margin-bottom: 14px;
 }
 
-input,textarea{
-width:100%;
-padding:12px;
-margin-top:10px;
-border-radius:8px;
-border:1px solid #ccc;
-font-size:15px;
+input, textarea {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
 }
 
-textarea{
-min-height:110px;
-resize:none;
+textarea {
+  min-height: 120px;
+  resize: none;
 }
 
-button{
-width:100%;
-padding:13px;
-margin-top:14px;
-border:none;
-border-radius:8px;
-background:#2c6fb7;
-color:white;
-font-size:16px;
-cursor:pointer;
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 14px;
+  border: none;
+  border-radius: 8px;
+  background: #2c6fb7;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.1s;
 }
 
-button:active{
-transform:scale(0.98);
+button:active {
+  transform: scale(0.98);
 }
 
-/* telefon uchun yanada qulay */
-@media (max-width:480px){
-.card{
-padding:18px;
+.success {
+  display: none;
+  color: green;
+  font-weight: 600;
+  margin-top: 14px;
 }
-.ru{font-size:20px}
-.uz{font-size:15px}
+
+@media (max-width: 480px) {
+  .card { padding: 18px; }
+  .ru { font-size: 20px; }
+  .uz { font-size: 15px; }
+  input, textarea, button { font-size: 15px; padding: 12px; }
 }
 </style>
 </head>
-
 <body>
 
 <div class="card">
+  <img src="logo.png" class="logo">
+  <div class="ru">Жалобы и Предложения</div>
+  <div class="uz">Shikoyatlar va Takliflar</div>
 
-<img src="logo.png" class="logo">
-
-<div class="ru">Жалобы и Предложения</div>
-<div class="uz">Shikoyatlar va Takliflar</div>
-
-<form action="https://formsubmit.co/1MKDPoliklinikasi@gmail.com" method="POST">
-
-<input type="hidden" name="_captcha" value="false">
-
-<input type="text" name="Ismi" placeholder="Ismi / Имя" required>
-
-<input type="tel" name="Telefon" placeholder="Telefon / Телефон" required>
-
-<textarea name="Xabar" placeholder="Sizning xabaringiz / Ваше сообщение" required></textarea>
-
-<button type="submit">Yuborish / Отправить</button>
-
-</form>
-
+  <form id="feedbackForm">
+    <input type="text" name="Ismi" placeholder="Ismi" required>
+    <input type="tel" name="Telefon" placeholder="Telefon" required>
+    <textarea name="Xabar" placeholder="Xabaringiz" required></textarea>
+    <button type="submit">Yuborish</button>
+    <div class="success" id="successMsg">Xabaringiz muvaffaqiyatli yuborildi!</div>
+  </form>
 </div>
+
+<script>
+// Formsubmit.co orqali admin emailga yuborish
+const form = document.getElementById('feedbackForm');
+const successMsg = document.getElementById('successMsg');
+
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+
+  const formData = new FormData(form);
+
+  fetch('https://formsubmit.co/ajax/1MKDPoliklinikasi@gmail.com', {
+    method: 'POST',
+    body: formData,
+  })
+  .then(response => response.json())
+  .then(data => {
+    successMsg.style.display = 'block';
+    form.reset();
+  })
+  .catch(error => {
+    alert('Xatolik yuz berdi, iltimos keyinroq urinib ko‘ring.');
+  });
+});
+</script>
 
 </body>
 </html>
