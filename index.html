@@ -2,75 +2,90 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shikoyatlar va Takliflar</title>
 
 <style>
+*{box-sizing:border-box}
 body{
 margin:0;
 font-family:Arial, sans-serif;
-background:url("fon.jpg") center/cover no-repeat fixed;
+min-height:100vh;
 display:flex;
-justify-content:center;
 align-items:center;
-height:100vh;
+justify-content:center;
+
+/* tibbiy ko‘k fon */
+background:
+linear-gradient(rgba(30,120,180,0.65),rgba(30,120,180,0.65)),
+url("fon.jpg") center/cover no-repeat fixed;
 }
 
 .card{
-background:rgba(255,255,255,0.95);
-width:90%;
+width:92%;
 max-width:420px;
-padding:25px;
+background:rgba(255,255,255,0.95);
 border-radius:14px;
+padding:22px;
 text-align:center;
-box-shadow:0 0 20px rgba(0,0,0,0.25);
+box-shadow:0 10px 25px rgba(0,0,0,0.25);
 }
 
 .logo{
-width:110px;
-margin-bottom:10px;
+width:90px;
+max-width:30%;
+margin-bottom:8px;
 }
 
 .ru{
-color:#d21f2b;
-font-size:24px;
-font-weight:bold;
+color:#d31c2b;
+font-size:22px;
+font-weight:700;
 }
 
 .uz{
-color:#d21f2b;
-font-size:18px;
-margin-bottom:15px;
+color:#d31c2b;
+font-size:16px;
+margin-bottom:14px;
 }
 
-input, textarea{
+input,textarea{
 width:100%;
-padding:10px;
+padding:12px;
 margin-top:10px;
-border-radius:6px;
+border-radius:8px;
 border:1px solid #ccc;
-font-size:14px;
+font-size:15px;
 }
 
 textarea{
-height:120px;
+min-height:110px;
 resize:none;
 }
 
 button{
-margin-top:15px;
 width:100%;
-padding:12px;
+padding:13px;
+margin-top:14px;
+border:none;
+border-radius:8px;
 background:#2c6fb7;
 color:white;
-border:none;
-border-radius:7px;
 font-size:16px;
 cursor:pointer;
 }
 
-button:hover{
-background:#1e5794;
+button:active{
+transform:scale(0.98);
+}
+
+/* telefon uchun yanada qulay */
+@media (max-width:480px){
+.card{
+padding:18px;
+}
+.ru{font-size:20px}
+.uz{font-size:15px}
 }
 </style>
 </head>
